@@ -13,7 +13,7 @@ RUN apt update && \
 
 RUN pip install palettable twarc textblob plotnine openpyxl 'transformers[torch]' ipywidgets tensorflow-cpu
 
-RUN conda install -y  \
+RUN mamba install -y  \
     gdal \
     geos \
     keras \
@@ -56,7 +56,7 @@ RUN conda install -y  \
     spacy \
     webdriver-manager \
     xgboost && \
-    conda clean --all && \
+    mamba clean --all && \
     /usr/local/bin/fix-permissions "${CONDA_DIR}" || true
 
 # Install some from CRAN to avoid downgrades
